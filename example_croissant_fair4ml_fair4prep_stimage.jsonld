@@ -1,0 +1,833 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "fair4ml": "https://w3id.org/fair4ml/",
+    "fair4prep": "https://w3id.org/fair4prep#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "conformsTo": "dct:conformsTo",
+    "trainedOn": {
+      "@id": "fair4ml:trainedOn",
+      "@type": "@id"
+    },
+    "testedOn": {
+      "@id": "fair4ml:testedOn",
+      "@type": "@id"
+    },
+    "evaluatedOn": {
+      "@id": "fair4ml:evaluatedOn",
+      "@type": "@id"
+    },
+    "preprocessingProtocol": {
+      "@id": "fair4prep:preprocessingProtocol",
+      "@type": "@id"
+    },
+    "usesStep": {
+      "@id": "fair4prep:usesStep",
+      "@type": "@id"
+    },
+    "hasDatasetDocumentation": {
+      "@id": "fair4prep:hasDatasetDocumentation",
+      "@type": "@id"
+    },
+    "parameters": {
+      "@id": "fair4prep:parameters",
+      "@type": "@json"
+    },
+    "sampleIdentifiers": {
+      "@id": "fair4prep:sampleIdentifiers",
+      "@type": "@json"
+    },
+    "mapsToPreprocessingStage": "fair4prep:mapsToPreprocessingStage",
+    "blockPurpose": "fair4prep:blockPurpose",
+    "expectedDataType": {
+      "@id": "fair4prep:expectedDataType",
+      "@type": "@json"
+    },
+    "appliesTo": {
+      "@id": "fair4prep:appliesTo",
+      "@type": "@id"
+    },
+    "subsetOf": {
+      "@id": "fair4prep:subsetOf",
+      "@type": "@id"
+    },
+    "selectionCriteria": {
+      "@id": "fair4prep:selectionCriteria",
+      "@type": "@json"
+    },
+    "subsetManifest": {
+      "@id": "fair4prep:subsetManifest"
+    },
+    "source": "cr:source",
+    "extract": "cr:extract",
+    "column": "cr:column"
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/jiawenchenn/STimage-1K4M#dataset",
+      "@type": "sc:Dataset",
+      "name": "STimage-1K4M",
+      "description": "Spatial transcriptomics dataset with 1,149 slides combining histopathology images, spatial coordinates, and gene expression.",
+      "url": "https://github.com/jiawenchenn/STimage-1K4M",
+      "license": "https://opensource.org/licenses/MIT",
+      "version": "1.0",
+      "conformsTo": [
+        "http://mlcommons.org/croissant/1.0",
+        "http://mlcommons.org/croissant/RAI/1.0",
+        "https://w3id.org/fair4prep#"
+      ],
+      "distribution": [
+        {
+          "@id": "#metadata-file"
+        },
+        {
+          "@id": "#dataset-root"
+        },
+        {
+          "@id": "#st-images"
+        },
+        {
+          "@id": "#st-coordinates"
+        },
+        {
+          "@id": "#st-gene-expression"
+        },
+        {
+          "@id": "#annotation-files"
+        },
+        {
+          "@id": "#train-manifest"
+        },
+        {
+          "@id": "#validation-manifest"
+        },
+        {
+          "@id": "#test-manifest"
+        },
+        {
+          "@id": "#subset-human-breast-all-manifest"
+        },
+        {
+          "@id": "#subset-human-breast-train-manifest"
+        },
+        {
+          "@id": "#subset-human-breast-validation-manifest"
+        },
+        {
+          "@id": "#subset-human-breast-test-manifest"
+        }
+      ],
+      "recordSet": [
+        {
+          "@id": "#slides"
+        }
+      ],
+      "rai:dataPreprocessingProtocol": [
+        "Source harmonization across ST, Visium, and VisiumHD.",
+        "Slide-level pairing of image, coordinates, and gene expression.",
+        "Export of standardized multimodal artifacts for ML reuse."
+      ],
+      "preprocessingProtocol": "#fair4prep-protocol-stimage-001"
+    },
+    {
+      "@id": "#metadata-file",
+      "@type": "cr:FileObject",
+      "name": "metadata-file",
+      "contentUrl": "meta/meta_all_gene02122025.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "unknown"
+    },
+    {
+      "@id": "#dataset-root",
+      "@type": "cr:FileObject",
+      "name": "dataset-root",
+      "contentUrl": "./",
+      "encodingFormat": "file",
+      "sha256": "unknown"
+    },
+    {
+      "@id": "#st-images",
+      "@type": "cr:FileSet",
+      "name": "st-images",
+      "containedIn": {
+        "@id": "#dataset-root"
+      },
+      "encodingFormat": [
+        "image/png",
+        "image/tiff"
+      ],
+      "includes": "ST/image/*.{png,tiff,tif}"
+    },
+    {
+      "@id": "#st-coordinates",
+      "@type": "cr:FileSet",
+      "name": "st-coordinates",
+      "containedIn": {
+        "@id": "#dataset-root"
+      },
+      "encodingFormat": "text/csv",
+      "includes": "ST/coord/*_coord.csv"
+    },
+    {
+      "@id": "#st-gene-expression",
+      "@type": "cr:FileSet",
+      "name": "st-gene-expression",
+      "containedIn": {
+        "@id": "#dataset-root"
+      },
+      "encodingFormat": "text/csv",
+      "includes": "ST/gene_exp/*_count.csv"
+    },
+    {
+      "@id": "#annotation-files",
+      "@type": "cr:FileSet",
+      "name": "annotation-files",
+      "containedIn": {
+        "@id": "#dataset-root"
+      },
+      "encodingFormat": "text/csv",
+      "includes": "annotation/*.csv"
+    },
+    {
+      "@id": "#slides",
+      "@type": "cr:RecordSet",
+      "name": "slides",
+      "description": "One row per slide with metadata and pointers to multimodal artifacts."
+    },
+    {
+      "@id": "https://w3id.org/fairclinic/model/stimage-baseline-v1",
+      "@type": "fair4ml:MLModel",
+      "name": "STimage baseline multimodal model",
+      "description": "Example FAIR4ML model linked to STimage-1K4M splits and FAIR4prep preprocessing steps.",
+      "trainedOn": "#dataset-train",
+      "testedOn": "#dataset-test",
+      "evaluatedOn": "#dataset-validation",
+      "preprocessingProtocol": "#fair4prep-protocol-stimage-001",
+      "conformsTo": "https://w3id.org/fair4ml#MLModel"
+    },
+    {
+      "@id": "#train-manifest",
+      "@type": "cr:FileObject",
+      "name": "fair4prep-train-manifest",
+      "contentUrl": "FAIR4prep/splits/train_ids.txt",
+      "encodingFormat": "text/plain"
+    },
+    {
+      "@id": "#validation-manifest",
+      "@type": "cr:FileObject",
+      "name": "fair4prep-validation-manifest",
+      "contentUrl": "FAIR4prep/splits/validation_ids.txt",
+      "encodingFormat": "text/plain"
+    },
+    {
+      "@id": "#test-manifest",
+      "@type": "cr:FileObject",
+      "name": "fair4prep-test-manifest",
+      "contentUrl": "FAIR4prep/splits/test_ids.txt",
+      "encodingFormat": "text/plain"
+    },
+    {
+      "@id": "#dataset-train",
+      "@type": [
+        "sc:Dataset",
+        "cr:Dataset"
+      ],
+      "name": "Train split",
+      "sampleIdentifiers": {
+        "count": 804,
+        "manifest": "FAIR4prep/splits/train_ids.txt",
+        "technology_distribution": {
+          "ST": 106,
+          "Visium": 696,
+          "VisiumHD": 2
+        }
+      }
+    },
+    {
+      "@id": "#dataset-validation",
+      "@type": [
+        "sc:Dataset",
+        "cr:Dataset"
+      ],
+      "name": "Validation split",
+      "sampleIdentifiers": {
+        "count": 173,
+        "manifest": "FAIR4prep/splits/validation_ids.txt",
+        "technology_distribution": {
+          "ST": 23,
+          "Visium": 149,
+          "VisiumHD": 1
+        }
+      }
+    },
+    {
+      "@id": "#dataset-test",
+      "@type": [
+        "sc:Dataset",
+        "cr:Dataset"
+      ],
+      "name": "Test split",
+      "sampleIdentifiers": {
+        "count": 172,
+        "manifest": "FAIR4prep/splits/test_ids.txt",
+        "technology_distribution": {
+          "ST": 22,
+          "Visium": 149,
+          "VisiumHD": 1
+        }
+      }
+    },
+    {
+      "@id": "#dataset-doc-stimage-001",
+      "@type": "fair4prep:DatasetDocumentation",
+      "name": "STimage dataset documentation",
+      "mapsToPreprocessingStage": "Dataset-level context before preprocessing",
+      "blockPurpose": "Describes the global dataset context required to understand and reproduce preprocessing decisions.",
+      "expectedDataType": {
+        "identifier_system": "string",
+        "total_slides": "integer",
+        "technology_distribution": "object<string, integer>",
+        "species_distribution": "object<string, integer>",
+        "spot_num": "object{min:int, median:int, max:int}",
+        "gene_num": "object{min:int, median:int, max:int}"
+      },
+      "parameters": {
+        "identifier_system": "slide",
+        "total_slides": 1149,
+        "technology_distribution": {
+          "ST": 151,
+          "Visium": 994,
+          "VisiumHD": 4
+        },
+        "species_distribution": {
+          "human": 672,
+          "mouse": 419,
+          "human & mouse": 9,
+          "fish": 4,
+          "rattus norvegicus": 17,
+          "pig": 5,
+          "plant": 19,
+          "ambystoma mexicanum": 1,
+          "frog": 3
+        },
+        "spot_num": {
+          "min": 54,
+          "median": 2027,
+          "max": 605471
+        },
+        "gene_num": {
+          "min": 1186,
+          "median": 32285,
+          "max": 99088
+        }
+      }
+    },
+    {
+      "@id": "#fair4prep-protocol-stimage-001",
+      "@type": "fair4prep:PreprocessingProtocol",
+      "name": "FAIR4prep protocol for STimage-1K4M",
+      "hasDatasetDocumentation": "#dataset-doc-stimage-001",
+      "usesStep": [
+        "#step-1-data-splitting-strategy",
+        "#step-2-label-adaptation",
+        "#step-3-format-conversion",
+        "#step-4-annotation-feature-selection",
+        "#step-5-feature-normalization",
+        "#step-6-data-augmentation",
+        "#step-7-metadata-traceability",
+        "#step-8-auditing"
+      ]
+    },
+    {
+      "@id": "#step-1-data-splitting-strategy",
+      "@type": "fair4prep:DataSplittingStrategyStep",
+      "name": "Data splitting strategy",
+      "mapsToPreprocessingStage": "Data splitting strategy",
+      "blockPurpose": "Defines independent train/validation/test subsets, anti-leakage constraints, and reproducible sample manifests.",
+      "expectedDataType": {
+        "strategy_description": "string",
+        "split_ratios": "object{train:number, validation:number, test:number}",
+        "split_counts": "object{train:int, validation:int, test:int}",
+        "cross_validation": "object{performed:boolean, method:string, folds:int}",
+        "temporal_dependencies_considered": "boolean",
+        "stratification_criteria": "array<string>",
+        "sample_identifier_manifests": "object{train:string, validation:string, test:string}",
+        "appliesTo": "array<@id> (Croissant resource IDs: FileObject/FileSet/RecordSet/Dataset)"
+      },
+      "parameters": {
+        "strategy_description": "Deterministic stratified split by technology with independent test subset fixed at project start.",
+        "split_ratios": {
+          "train": 0.7,
+          "validation": 0.15,
+          "test": 0.15
+        },
+        "split_counts": {
+          "train": 804,
+          "validation": 173,
+          "test": 172
+        },
+        "cross_validation": {
+          "performed": false,
+          "method": "none",
+          "folds": 0
+        },
+        "temporal_dependencies_considered": false,
+        "stratification_criteria": [
+          "technology"
+        ],
+        "sample_identifier_manifests": {
+          "train": "FAIR4prep/splits/train_ids.txt",
+          "validation": "FAIR4prep/splits/validation_ids.txt",
+          "test": "FAIR4prep/splits/test_ids.txt"
+        },
+        "derived_subsets": {
+          "human_breast_all": "#subset-human-breast-all",
+          "human_breast_train": "#subset-human-breast-train",
+          "human_breast_validation": "#subset-human-breast-validation",
+          "human_breast_test": "#subset-human-breast-test"
+        }
+      },
+      "appliesTo": [
+        "#dataset-train",
+        "#dataset-validation",
+        "#dataset-test",
+        "#metadata-file"
+      ]
+    },
+    {
+      "@id": "#step-2-label-adaptation",
+      "@type": "fair4prep:LabelAdaptationStep",
+      "name": "Label adaptation",
+      "mapsToPreprocessingStage": "Label adaptation",
+      "blockPurpose": "Documents curation of original labels, reader agreement handling, and uncertainty/edge-case treatment.",
+      "expectedDataType": {
+        "original_labels_description": "string",
+        "label_adaptation": "object{performed:boolean, transformation_description:string, handling_multiple_readers:object, uncertainty_and_noise:object, edge_case_handling:string}",
+        "appliesTo": "array<@id> (Croissant resource IDs: FileObject/FileSet/RecordSet/Dataset)"
+      },
+      "parameters": {
+        "original_labels_description": "Slide-level labels from metadata and pathologist annotations (e.g., tissue, involve_cancer, quality notes).",
+        "label_adaptation": {
+          "performed": true,
+          "transformation_description": "Label harmonization across cohorts and standardized naming in CSV metadata.",
+          "handling_multiple_readers": {
+            "method": "Dual review subset with consensus adjudication",
+            "agreement_metrics": "Cohen's kappa > 0.85 reported for major tissue classes"
+          },
+          "uncertainty_and_noise": {
+            "present": true,
+            "description": "Partial missingness in textual metadata is retained and explicitly documented."
+          },
+          "edge_case_handling": "Ambiguous slides reviewed manually by expert annotators."
+        }
+      },
+      "appliesTo": [
+        "#metadata-file",
+        "#annotation-files"
+      ]
+    },
+    {
+      "@id": "#step-3-format-conversion",
+      "@type": "fair4prep:FormatConversionStep",
+      "name": "Format conversion",
+      "mapsToPreprocessingStage": "Format conversion",
+      "blockPurpose": "Captures original formats, converted formats, and conversion parameters used for harmonization.",
+      "expectedDataType": {
+        "original_format": "array<string>",
+        "converted_format": "array<string>",
+        "conversion_parameters": "object{image_windowing:string, data_type_changes:string, other_transformations:string}",
+        "justification": "string",
+        "appliesTo": "array<@id> (Croissant resource IDs: FileObject/FileSet/RecordSet/Dataset)"
+      },
+      "parameters": {
+        "original_format": [
+          "Heterogeneous image formats (JPG/PNG/TIFF)",
+          "Platform-specific coordinate outputs",
+          "Source gene-count outputs"
+        ],
+        "converted_format": [
+          "Standardized PNG/TIFF images",
+          "Standardized coordinate CSV/JSON",
+          "Per-slide count matrices in CSV"
+        ],
+        "conversion_parameters": {
+          "image_windowing": "not_applicable_histopathology_rgb",
+          "data_type_changes": "optional downstream log1p normalization",
+          "other_transformations": "consistent slide-level naming and pairing checks"
+        },
+        "justification": "Uniform multimodal artifacts improve reproducibility and reduce integration errors."
+      },
+      "appliesTo": [
+        "#st-images",
+        "#st-coordinates",
+        "#st-gene-expression"
+      ]
+    },
+    {
+      "@id": "#step-4-annotation-feature-selection",
+      "@type": "fair4prep:AnnotationFeatureSelectionStep",
+      "name": "Annotation and feature selection",
+      "mapsToPreprocessingStage": "Annotation, feature selection",
+      "blockPurpose": "Documents annotation workflow and explicit feature filtering/selection criteria.",
+      "expectedDataType": {
+        "annotation_steps": "array<object{type:string, tool_or_software:string, hyperparameters:object, rationale:string}>",
+        "feature_selection_steps": "array<object{method:string, parameters:object{record_set:@id, field_filters:array<object{field:@id, operator:string, value:string}>}, rationale:string}>",
+        "appliesTo": "array<@id> (include cr:RecordSet and cr:Field IDs)",
+        "selectionCriteria": "object{species:string, tissue:string, base_split?:string}"
+      },
+      "parameters": {
+        "annotation_steps": [
+          {
+            "type": "manual + semi-automatic",
+            "tool_or_software": "Pathologist review workflow and curation interfaces",
+            "hyperparameters": {
+              "dual_review_fraction": 0.1
+            },
+            "rationale": "Combines expert reliability with scalable curation."
+          }
+        ],
+        "feature_selection_steps": [
+          {
+            "method": "Metadata-driven cohort selection by cr:Field filters",
+            "parameters": {
+              "record_set": "#slides",
+              "field_filters": [
+                {
+                  "field": "#slides/species",
+                  "operator": "equals",
+                  "value": "human"
+                },
+                {
+                  "field": "#slides/tissue",
+                  "operator": "equals",
+                  "value": "breast"
+                }
+              ],
+              "output_subset_id": "#subset-human-breast-all"
+            },
+            "rationale": "Restrict training/evaluation to a clinically coherent cohort and make the filter logic machine-readable."
+          },
+          {
+            "method": "QC filtering + optional highly variable genes",
+            "parameters": {
+              "spot_total_counts_min": 100,
+              "gene_detected_in_spots_min": 5
+            },
+            "rationale": "Removes unstable low-information features and improves model robustness."
+          }
+        ],
+        "selectionCriteria": {
+          "record_set": "#slides",
+          "species_field": "#slides/species",
+          "tissue_field": "#slides/tissue",
+          "species": "human",
+          "tissue": "breast"
+        }
+      },
+      "appliesTo": [
+        "#slides",
+        "#slides/species",
+        "#slides/tissue",
+        "#subset-human-breast-all"
+      ]
+    },
+    {
+      "@id": "#step-5-feature-normalization",
+      "@type": "fair4prep:FeatureNormalizationStep",
+      "name": "Feature normalization",
+      "mapsToPreprocessingStage": "Feature normalization",
+      "blockPurpose": "Provides step-by-step transformations used to normalize image and omics features for ML.",
+      "expectedDataType": {
+        "steps": "array<object{operation:string, parameters:object, domain_specific_rationale:string}>",
+        "appliesTo": "array<@id> (Croissant resource IDs: FileObject/FileSet/RecordSet/Dataset)"
+      },
+      "parameters": {
+        "steps": [
+          {
+            "operation": "image_standardization",
+            "parameters": {
+              "formats": [
+                "PNG",
+                "TIFF"
+              ],
+              "color_space": "RGB",
+              "resizing": "none by default"
+            },
+            "domain_specific_rationale": "Preserve histopathology morphology details."
+          },
+          {
+            "operation": "gene_expression_normalization",
+            "parameters": {
+              "library_size_normalization": true,
+              "log_transform": "log1p_when_applicable"
+            },
+            "domain_specific_rationale": "Stabilize variance across spots and cohorts."
+          },
+          {
+            "operation": "quality_filtering",
+            "parameters": {
+              "spot_total_counts_min": 100,
+              "gene_detected_in_spots_min": 5,
+              "exclude_incomplete_metadata": true
+            },
+            "domain_specific_rationale": "Improve downstream reliability and reduce noise."
+          }
+        ]
+      },
+      "appliesTo": [
+        "#st-images",
+        "#st-gene-expression",
+        "#metadata-file"
+      ]
+    },
+    {
+      "@id": "#step-6-data-augmentation",
+      "@type": "fair4prep:DataAugmentationStep",
+      "name": "Data augmentation",
+      "mapsToPreprocessingStage": "Data augmentation",
+      "blockPurpose": "Declares whether augmentation/resampling is part of dataset preprocessing.",
+      "expectedDataType": {
+        "performed": "boolean",
+        "methods": "array<object{type:string, parameters:object, example_reference:string}>",
+        "note": "string",
+        "appliesTo": "array<@id> (training datasets only; do not include testedOn/evaluatedOn)"
+      },
+      "parameters": {
+        "performed": false,
+        "methods": [],
+        "note": "No augmentation applied in the released base dataset; augmentation may be applied by downstream training pipelines.",
+        "applied_to_training_only": true,
+        "excluded_splits": [
+          "validation",
+          "test"
+        ]
+      },
+      "appliesTo": [
+        "#dataset-train",
+        "#subset-human-breast-train"
+      ]
+    },
+    {
+      "@id": "#step-7-metadata-traceability",
+      "@type": "fair4prep:MetadataTraceabilityStep",
+      "name": "Metadata traceability",
+      "mapsToPreprocessingStage": "Metadata traceability",
+      "blockPurpose": "Records provenance and links reproducibility assets for every preprocessing stage.",
+      "expectedDataType": {
+        "provenance_recording": "boolean",
+        "preprocessing_steps_documented": "array<string>",
+        "links_to_DMP_or_repository": "array<string>",
+        "appliesTo": "array<@id> (Croissant resource IDs: FileObject/FileSet/RecordSet/Dataset)"
+      },
+      "parameters": {
+        "provenance_recording": true,
+        "preprocessing_steps_documented": [
+          "source harmonization",
+          "format conversion",
+          "label curation",
+          "quality filtering",
+          "deterministic split generation"
+        ],
+        "links_to_DMP_or_repository": [
+          "https://github.com/jiawenchenn/STimage-1K4M",
+          "meta/meta_all_gene02122025.csv",
+          "croissant_validated_rai_granular.json",
+          "FAIR4prep/splits/split_summary.csv"
+        ]
+      },
+      "appliesTo": [
+        "#metadata-file",
+        "#annotation-files",
+        "#st-images",
+        "#st-coordinates",
+        "#st-gene-expression"
+      ]
+    },
+    {
+      "@id": "#step-8-auditing",
+      "@type": "fair4prep:AuditingStep",
+      "name": "Auditing",
+      "mapsToPreprocessingStage": "Auditing",
+      "blockPurpose": "Defines quality control checks and monitoring for concept drift and data drift in deployment.",
+      "expectedDataType": {
+        "planned_auditing_steps": "array<string>",
+        "quality_control_tests": "array<string>",
+        "concept_drift_detection": "object{performed:boolean, methods:array<string>}",
+        "data_drift_detection": "object{performed:boolean, methods:array<string>}",
+        "appliesTo": "array<@id> (Croissant resource IDs: FileObject/FileSet/RecordSet/Dataset)"
+      },
+      "parameters": {
+        "planned_auditing_steps": [
+          "monitor per-technology distribution over time",
+          "monitor per-tissue performance",
+          "review sample quality flags in periodic batches"
+        ],
+        "quality_control_tests": [
+          "file integrity checks",
+          "image-coordinate-expression consistency checks",
+          "metadata completeness checks"
+        ],
+        "concept_drift_detection": {
+          "performed": true,
+          "methods": [
+            "class-wise performance tracking",
+            "prediction distribution shift checks"
+          ]
+        },
+        "data_drift_detection": {
+          "performed": true,
+          "methods": [
+            "PSI/KL monitoring on key metadata fields",
+            "technology/tissue mix change detection"
+          ]
+        }
+      },
+      "appliesTo": [
+        "#metadata-file",
+        "#st-images",
+        "#st-coordinates",
+        "#st-gene-expression",
+        "#annotation-files",
+        "#dataset-train",
+        "#dataset-validation",
+        "#dataset-test"
+      ]
+    },
+    {
+      "@id": "#subset-human-breast-all-manifest",
+      "@type": "cr:FileObject",
+      "name": "subset-human-breast-all-manifest",
+      "contentUrl": "FAIR4prep/subsets/human_breast_all_ids.txt",
+      "encodingFormat": "text/plain"
+    },
+    {
+      "@id": "#subset-human-breast-train-manifest",
+      "@type": "cr:FileObject",
+      "name": "subset-human-breast-train-manifest",
+      "contentUrl": "FAIR4prep/subsets/human_breast_train_ids.txt",
+      "encodingFormat": "text/plain"
+    },
+    {
+      "@id": "#subset-human-breast-validation-manifest",
+      "@type": "cr:FileObject",
+      "name": "subset-human-breast-validation-manifest",
+      "contentUrl": "FAIR4prep/subsets/human_breast_validation_ids.txt",
+      "encodingFormat": "text/plain"
+    },
+    {
+      "@id": "#subset-human-breast-test-manifest",
+      "@type": "cr:FileObject",
+      "name": "subset-human-breast-test-manifest",
+      "contentUrl": "FAIR4prep/subsets/human_breast_test_ids.txt",
+      "encodingFormat": "text/plain"
+    },
+    {
+      "@id": "#subset-human-breast-all",
+      "@type": [
+        "sc:Dataset",
+        "cr:Dataset"
+      ],
+      "name": "Subset: species=human, tissue=breast (all splits)",
+      "subsetOf": "https://github.com/jiawenchenn/STimage-1K4M#dataset",
+      "selectionCriteria": {
+        "source": "metadata-file",
+        "species": "human",
+        "tissue": "breast"
+      },
+      "subsetManifest": "FAIR4prep/subsets/human_breast_all_ids.txt",
+      "sampleIdentifiers": {
+        "count": 195,
+        "manifest": "FAIR4prep/subsets/human_breast_all_ids.txt"
+      }
+    },
+    {
+      "@id": "#subset-human-breast-train",
+      "@type": [
+        "sc:Dataset",
+        "cr:Dataset"
+      ],
+      "name": "Subset: species=human, tissue=breast within train split",
+      "subsetOf": "#dataset-train",
+      "selectionCriteria": {
+        "base_split": "train",
+        "species": "human",
+        "tissue": "breast"
+      },
+      "subsetManifest": "FAIR4prep/subsets/human_breast_train_ids.txt",
+      "sampleIdentifiers": {
+        "count": 154,
+        "manifest": "FAIR4prep/subsets/human_breast_train_ids.txt"
+      }
+    },
+    {
+      "@id": "#subset-human-breast-validation",
+      "@type": [
+        "sc:Dataset",
+        "cr:Dataset"
+      ],
+      "name": "Subset: species=human, tissue=breast within validation split",
+      "subsetOf": "#dataset-validation",
+      "selectionCriteria": {
+        "base_split": "validation",
+        "species": "human",
+        "tissue": "breast"
+      },
+      "subsetManifest": "FAIR4prep/subsets/human_breast_validation_ids.txt",
+      "sampleIdentifiers": {
+        "count": 30,
+        "manifest": "FAIR4prep/subsets/human_breast_validation_ids.txt"
+      }
+    },
+    {
+      "@id": "#subset-human-breast-test",
+      "@type": [
+        "sc:Dataset",
+        "cr:Dataset"
+      ],
+      "name": "Subset: species=human, tissue=breast within test split",
+      "subsetOf": "#dataset-test",
+      "selectionCriteria": {
+        "base_split": "test",
+        "species": "human",
+        "tissue": "breast"
+      },
+      "subsetManifest": "FAIR4prep/subsets/human_breast_test_ids.txt",
+      "sampleIdentifiers": {
+        "count": 11,
+        "manifest": "FAIR4prep/subsets/human_breast_test_ids.txt"
+      }
+    },
+    {
+      "@id": "#slides/species",
+      "@type": "cr:Field",
+      "name": "species",
+      "description": "Species label from metadata.",
+      "source": {
+        "fileObject": {
+          "@id": "#metadata-file"
+        },
+        "extract": {
+          "column": "species"
+        }
+      }
+    },
+    {
+      "@id": "#slides/tissue",
+      "@type": "cr:Field",
+      "name": "tissue",
+      "description": "Tissue label from metadata.",
+      "source": {
+        "fileObject": {
+          "@id": "#metadata-file"
+        },
+        "extract": {
+          "column": "tissue"
+        }
+      }
+    }
+  ]
+}
